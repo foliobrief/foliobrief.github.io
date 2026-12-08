@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FolioBrief — Documentation &amp; Quick Start for Confluence Cloud</title>
+    <meta name="description" content="Official documentation for FolioBrief — 44-format executive reporting, visual diagramming, and 16:9 presentation suite running 100% on Atlassian Forge." />
+    <style>
+      :root {
+        --bg: #fcfaf6;
+        --paper: #ffffff;
+        --ink: #141413;
+        --muted: #5c574f;
+        --line: #e4ddd0;
+        --accent: #c8102e;
+        --chip-bg: #f3efe7;
+        --green: #0f766e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        line-height: 1.62;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .nav-wrap {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(252, 250, 246, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        max-width: 960px; margin: 0 auto; padding: 14px 24px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      }
+      .brand {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-weight: 800; font-size: 1rem; color: var(--ink); letter-spacing: -0.02em;
+      }
+      .brand:hover { text-decoration: none; }
+      .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
+      .nav-links a { color: var(--muted); }
+      .nav-links a.active, .nav-links a:hover { color: var(--ink); }
+      .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 72px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--green); background: #ecfdf5; border: 1px solid #a7f3d0;
+        padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+      }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+        line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 14px;
+      }
+      .lead { font-size: 1.06rem; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+      .rule { height: 2px; background: var(--ink); border: 0; margin: 32px 0; }
+      .rule-thin { height: 1px; background: var(--line); border: 0; margin: 28px 0; }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0 32px; }
+      .card {
+        background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+        padding: 20px; border-top: 3px solid var(--accent);
+      }
+      .card h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 800; }
+      .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.45rem; margin: 36px 0 12px; letter-spacing: -0.015em;
+      }
+      h3 { font-size: 1.02rem; margin: 20px 0 6px; }
+      table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.9rem; vertical-align: top; }
+      th { background: var(--chip-bg); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+      code { background: var(--chip-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.86em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .callout {
+        background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+        border-radius: 6px; padding: 16px 20px; margin: 20px 0; font-size: 0.93rem;
+      }
+      ol, ul { padding-left: 22px; }
+      li { margin-bottom: 8px; }
+      footer {
+        border-top: 1px solid var(--line); margin-top: 56px; padding-top: 24px;
+        display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        font-size: 0.84rem; color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Primary Navigation">
+        <a class="brand" href="./index.html">
+          <svg width="28" height="28" viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="144" height="144" rx="28" fill="#141413"/>
+            <rect x="24" y="20" width="96" height="104" rx="10" fill="#fcfaf6"/>
+            <rect x="24" y="20" width="96" height="10" rx="4" fill="#c8102e"/>
+            <path d="M48 48h48v10H60v16h30v10H60v24H48V48z" fill="#141413"/>
+          </svg>
+          <span>FolioBrief</span>
+        </a>
+        <div class="nav-links">
+          <a href="./index.html" class="active">Documentation</a>
+          <a href="./privacy.html">Privacy &amp; Security</a>
+          <a href="./support.html">Support &amp; Terms</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="kicker">● Runs on Atlassian · Confluence Cloud</div>
+      <h1>FolioBrief Documentation &amp; Quick Start</h1>
+      <p class="lead">
+        Turn live Confluence Cloud pages into boardroom-ready executive reports, 44 data-driven visual frameworks, and 16:9 presentations — with zero external servers and one single source of truth.
+        <a href="https://youtu.be/nrs7n2c9oBI" target="_blank" rel="noopener noreferrer"><strong>Watch the 66-second product demo →</strong></a>
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>44 Data-Driven Formats</h3>
+          <p>4 core executive macros plus 40 finance, strategy, and storytelling frameworks — including KPIs, ARR waterfalls, OKRs, roadmaps, RAG matrices, and 9-block BMCs.</p>
+        </div>
+        <div class="card">
+          <h3>Page → 16:9 Deck → PDF</h3>
+          <p>Launch full-screen 16:9 presentations straight from any Confluence page, export crisp 2× PNGs, or run Confluence's native Export to PDF via Forge <code>adfExport</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Zero External Egress</h3>
+          <p>100% hosted on Atlassian Forge. No external application servers, no third-party analytics, and only 3 read-only Confluence scopes.</p>
+        </div>
+      </div>
+
+      <h2>1. Quick Start (Under 2 Minutes)</h2>
+      <ol>
+        <li><strong>Open any Confluence Cloud page</strong> in edit mode.</li>
+        <li>Type <code>/foliobrief</code> to browse all five FolioBrief macros:
+          <ul>
+            <li><strong>FolioBrief · Executive KPI Cards</strong> — headline metrics, auto-calculated attainment bars, deltas, and sparklines.</li>
+            <li><strong>FolioBrief · OKR Progress Rings</strong> — circular objective attainment rings with Key Result progress rollups.</li>
+            <li><strong>FolioBrief · Interactive Milestone Roadmap</strong> — quarterly swimlane timelines with status filters and month pickers.</li>
+            <li><strong>FolioBrief · Project Health Scorecard</strong> — Red / Amber / Green (RAG) portfolio tracking with clickable status filters.</li>
+            <li><strong>FolioBrief · 40 Charts &amp; Strategy Frameworks</strong> — searchable gallery of 40 executive charts, consulting canvases, and story frames.</li>
+          </ul>
+        </li>
+        <li><strong>Edit visually (Zero JSON):</strong> Click the macro edit icon to customize titles, metrics, styles (12 curated visual themes), and language (7 native languages) with a live side-by-side preview.</li>
+        <li><strong>Publish your page</strong> — changes are saved natively inside your Confluence page's macro configuration.</li>
+      </ol>
+
+      <h2>2. Key Workflows</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>How to Use It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Paste from Excel / Google Sheets</strong></td>
+            <td>Inside KPI, OKR, Roadmap, or Health macro editors, click <strong>Import CSV / Excel</strong> and paste cells directly (comma- or tab-separated). FolioBrief parses currencies (<code>$1,550,000</code>, <code>1,50 Mio. €</code>), dates, and attainment automatically.</td>
+          </tr>
+          <tr>
+            <td><strong>Present in 16:9 Deck Mode</strong></td>
+            <td>On any published Confluence page, open the top-right page menu (<code>···</code>) → <strong>Apps</strong> → <strong>Present with FolioBrief</strong>. Use arrow keys to present, reorder or hide slides for your audience, switch themes, or click <strong>Export PDF</strong> for clean 16:9 landscape slides.</td>
+          </tr>
+          <tr>
+            <td><strong>Native Confluence PDF &amp; Word Export</strong></td>
+            <td>Run Confluence's built-in <strong>Export to PDF</strong> or <strong>Export to Word</strong>. Every FolioBrief macro implements Forge <code>adfExport</code> to render structured headings and tables instead of empty frames.</td>
+          </tr>
+          <tr>
+            <td><strong>2× High-Resolution PNG Export</strong></td>
+            <td>Click <strong>PNG</strong> in any macro's header bar to download a crisp 2× vector-rendered snapshot directly in your browser — including active filter states (e.g., <code>PNG (1)</code> on filtered RAG rows).</td>
+          </tr>
+          <tr>
+            <td><strong>Local Image Upload (Zero External URLs)</strong></td>
+            <td>On image-bearing story frames (Project Brief, Insights, Visual Case Study, Competitor Matrix, Conclusion), upload PNG/JPG/WebP files directly inside the macro editor. Images are automatically resized and compressed in-browser and saved inside Confluence — no external image hosts needed.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Supported Languages &amp; Curated Visual Styles</h2>
+      <p>
+        FolioBrief ships with native UI localization and starter presets in <strong>7 languages</strong>: English, 简体中文 (Chinese), 日本語 (Japanese), 한국어 (Korean), Español (Spanish), Deutsch (German), and Français (French).
+      </p>
+      <p>
+        Choose from <strong>12 curated visual styles</strong>, led by three flagship executive presets — <em>Editorial Print</em>, <em>Boardroom</em>, and <em>Clean Minimal</em> — plus dark executive, blueprint, and modern presentation themes.
+      </p>
+
+      <div class="callout">
+        <strong>Need IT Security documentation for procurement?</strong> Review our <a href="./privacy.html">Privacy Policy &amp; Security Architecture</a> for exact Forge scopes, zero-egress guarantees, and data residency details, or visit <a href="./support.html">Support &amp; Terms</a> for SLA and licensing info.
+      </div>
+
+      <footer>
+        <span>© 2026 FolioBrief Studio · Built 100% on Atlassian Forge</span>
+        <span>
+          <a href="./privacy.html">Privacy &amp; Security</a> ·
+          <a href="./support.html">Support &amp; Terms</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
